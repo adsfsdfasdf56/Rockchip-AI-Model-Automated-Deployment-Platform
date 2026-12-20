@@ -1,0 +1,15 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 工具与技能目录（不纳入版本管理）
+.trae/
+.trae-html-share-packages/
+.screenshots/
+
+# 本地环境与日志
+.env
+.env.*
+*.log
+.DS_Store
