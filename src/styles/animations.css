@@ -59,11 +59,12 @@
   50% { opacity: 0; }
 }
 
+/* 使用 backwards：动画结束后不保留 transform，避免成为内部 fixed 元素的包含块 */
 .page-enter {
-  animation: fade-up 0.42s var(--ease-out) both;
+  animation: fade-up 0.42s var(--ease-out) backwards;
 }
 .stagger > * {
-  animation: fade-up 0.5s var(--ease-out) both;
+  animation: fade-up 0.5s var(--ease-out) backwards;
 }
 .stagger > *:nth-child(1) { animation-delay: 0.03s; }
 .stagger > *:nth-child(2) { animation-delay: 0.07s; }

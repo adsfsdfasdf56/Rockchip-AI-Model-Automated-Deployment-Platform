@@ -7,9 +7,17 @@ dist/
 .trae/
 .trae-html-share-packages/
 .screenshots/
+rkllm/
+
+# 后端本地数据（设备/密钥/模型/产物）
+server/data/
+data/
 
 # 本地环境与日志
 .env
 .env.*
+!.env.example
 *.log
 .DS_Store
+
+*.tsbuildinfo

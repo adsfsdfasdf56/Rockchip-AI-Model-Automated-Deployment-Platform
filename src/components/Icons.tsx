@@ -5,7 +5,8 @@ export type IconName =
   | 'thermo' | 'zap' | 'image' | 'mic' | 'send' | 'search' | 'sun' | 'moon' | 'check'
   | 'x' | 'upload' | 'file' | 'board' | 'arrow-right' | 'play' | 'terminal' | 'usb'
   | 'wifi' | 'refresh' | 'sparkles' | 'layers' | 'box' | 'clock' | 'convert' | 'shield'
-  | 'settings' | 'pause' | 'trash' | 'paperclip';
+  | 'settings' | 'pause' | 'trash' | 'paperclip' | 'folder' | 'chevron-right' | 'arrow-left'
+  | 'plus' | 'edit' | 'lock';
 
 const P: Record<IconName, React.ReactNode> = {
   chip: (
@@ -145,6 +146,22 @@ const P: Record<IconName, React.ReactNode> = {
   pause: <path d="M7 4h4v16H7zM13 4h4v16h-4z" />,
   trash: <path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6" />,
   paperclip: <path d="M21.4 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" />,
+  folder: <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />,
+  'chevron-right': <path d="M9 6l6 6-6 6" />,
+  'arrow-left': <path d="M19 12H5m0 0l6-6m-6 6l6 6" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  edit: (
+    <>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 018 0v3" />
+    </>
+  ),
 };
 
 export function Icon({

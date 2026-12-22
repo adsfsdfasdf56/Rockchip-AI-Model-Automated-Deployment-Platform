@@ -1,48 +1,157 @@
+import type { CatalogModel } from '../api/types';
+
 export type TaskType = 'LLM' | 'VL' | '语音' | '检测' | '分类';
 
-export interface Model {
-  id: string;
-  name: string;
-  task: TaskType;
-  params: string;
-  quant: string;
-  size: string;
-  downloads: string;
-  desc: string;
-  fit: '推荐' | '可运行' | '较吃力';
-  tags: string[];
-}
-
-export const MODELS: Model[] = [
-  { id: 'm1', name: 'Qwen2.5-1.5B-Instruct', task: 'LLM', params: '1.5B', quant: 'INT8 / W4A16', size: '1.9 GB', downloads: '2.4M', fit: '推荐', desc: '通义千问轻量指令模型，中英文对话与工具调用表现均衡，适配 RK3576 边缘侧部署。', tags: ['对话', '中文友好'] },
-  { id: 'm2', name: 'Qwen2.5-0.5B-Instruct', task: 'LLM', params: '0.5B', quant: 'INT8', size: '0.7 GB', downloads: '1.8M', fit: '推荐', desc: '超轻量指令模型，内存占用极低，适合资源受限场景快速验证部署链路。', tags: ['轻量', '低内存'] },
-  { id: 'm3', name: 'Qwen2-VL-2B-Instruct', task: 'VL', params: '2B', quant: 'INT8', size: '2.6 GB', downloads: '986K', fit: '推荐', desc: '视觉语言多模态模型，支持图片理解、OCR 与图表问答，可一键上传图片对话。', tags: ['多模态', '图片输入'] },
-  { id: 'm4', name: 'InternVL2-1B', task: 'VL', params: '1B', quant: 'INT8', size: '1.4 GB', downloads: '412K', fit: '可运行', desc: '轻量视觉语言模型，高清图像细粒度理解能力突出。', tags: ['多模态'] },
-  { id: 'm5', name: 'Whisper-small', task: '语音', params: '244M', quant: 'INT8', size: '0.5 GB', downloads: '1.2M', fit: '推荐', desc: '多语种语音识别模型，支持音频文件与实时录音输入转写。', tags: ['ASR', '多语种'] },
-  { id: 'm6', name: 'SenseVoice-Small', task: '语音', params: '234M', quant: 'INT8', size: '0.5 GB', downloads: '638K', fit: '推荐', desc: '语音理解模型，支持情感与事件识别，中文识别精度高。', tags: ['语音理解'] },
-  { id: 'm7', name: 'YOLOv8n', task: '检测', params: '3.2M', quant: 'INT8', size: '6.3 MB', downloads: '3.1M', fit: '推荐', desc: '经典目标检测模型，实时帧率高，适合摄像头流分析与边缘盒子。', tags: ['实时', '低延迟'] },
-  { id: 'm8', name: 'YOLO11n', task: '检测', params: '2.6M', quant: 'INT8', size: '5.4 MB', downloads: '1.5M', fit: '推荐', desc: '新一代轻量检测模型，精度与速度较 YOLOv8 进一步提升。', tags: ['实时'] },
-  { id: 'm9', name: 'ResNet18', task: '分类', params: '11.7M', quant: 'INT8', size: '11 MB', downloads: '2.2M', fit: '可运行', desc: '图像分类基线模型，结构简洁，常用于部署链路精度校验。', tags: ['基线'] },
-  { id: 'm10', name: 'MobileNetV3-Small', task: '分类', params: '2.5M', quant: 'INT8', size: '4.2 MB', downloads: '1.1M', fit: '推荐', desc: '移动端友好分类模型，计算量小，适合常驻后台推理任务。', tags: ['轻量'] },
+/** Mock 模式下的模型目录；真实模式以后端 GET /api/models/catalog（种子 + 魔搭自动发现）为准 */
+export const MODELS: CatalogModel[] = [
+  {
+    id: 'qwen2.5-1.5b-instruct',
+    name: 'Qwen2.5-1.5B-Instruct',
+    task: 'LLM',
+    params: '1.5B',
+    quant: 'w4a16',
+    npuCores: 2,
+    contextLength: 4096,
+    sizeBytes: 1413050828,
+    fit: '推荐',
+    recommended: true,
+    verified: true,
+    desc: '魔搭社区 RKNNAI/RK3576-LLM-Qwen2.5-1.5B-Instruct 预转换 RKLLM 模型（2 NPU 核、4096 上下文、RKLLM Runtime v1.3.1），下载后免转换可直接部署到 RK3576，已完成下载→部署→探测→对话全链路实机验证。',
+    tags: ['RKLLM 预转换', '免转换', '对话', '中文友好', '已实测'],
+    source: 'modelscope',
+    repo: 'RKNNAI/RK3576-LLM-Qwen2.5-1.5B-Instruct',
+    repoFile: 'Qwen2.5-1.5B-Instruct-w4a16-2-4096/Qwen2.5-1.5B-Instruct_w4a16_rk3576.rkllm',
+    revision: 'master',
+    sha256: '3d4703e9a4e602c61f6727e7b0da6695f9caee43019c3c9b6926c7c667fcb44f',
+    targetBoard: 'RK3576',
+    requiredRuntime: '1.3.1',
+    memoryRequirementMb: 2048,
+    preConverted: true,
+  },
+  {
+    id: 'qwen3-0.6b',
+    name: 'Qwen3-0.6B',
+    task: 'LLM',
+    params: '0.6B',
+    quant: 'w4a16',
+    npuCores: 2,
+    contextLength: 1024,
+    sizeBytes: 716056374,
+    fit: '推荐',
+    recommended: true,
+    verified: false,
+    desc: '魔搭社区 RKNNAI/RK3576-LLM-Qwen3-0.6B 预转换 RKLLM 模型（2 NPU 核、1024 上下文、RKLLM Runtime v1.2.4）。仓库仅提供 1024 上下文配置，部署时需按 1024 上下文加载。',
+    tags: ['RKLLM 预转换', '免转换', '轻量', '低内存'],
+    source: 'modelscope',
+    repo: 'RKNNAI/RK3576-LLM-Qwen3-0.6B',
+    repoFile: 'Qwen3-0.6B-w4a16-2-1024/Qwen3-0.6B.rkllm',
+    revision: 'master',
+    sha256: 'ccaa2013808fb7d5a0e684c9506978543df5ebe4af86a677d4d5c52a2a15c5c8',
+    targetBoard: 'RK3576',
+    requiredRuntime: '1.2.4',
+    memoryRequirementMb: 1536,
+    preConverted: true,
+  },
+  {
+    id: 'qwen3-1.7b',
+    name: 'Qwen3-1.7B',
+    task: 'LLM',
+    params: '1.7B',
+    quant: 'w4a16',
+    npuCores: 2,
+    contextLength: 4096,
+    sizeBytes: 1682821068,
+    fit: '推荐',
+    recommended: true,
+    verified: false,
+    desc: '魔搭社区 RKNNAI/RK3576-LLM-Qwen3-1.7B 预转换 RKLLM 模型（2 NPU 核、4096 上下文、RKLLM Runtime v1.2.4）。仓库另提供 1024/2048/16384 上下文与 w8a8 配置，本清单选用 w4a16-4096 均衡配置。',
+    tags: ['RKLLM 预转换', '免转换', '对话', '中文友好'],
+    source: 'modelscope',
+    repo: 'RKNNAI/RK3576-LLM-Qwen3-1.7B',
+    repoFile: 'Qwen3-1.7B-w4a16-2-4096/Qwen3-1.7B.rkllm',
+    revision: 'master',
+    sha256: '2b794b14e457e527056a7d124bd77420182c58f081f6444cbe1141848d577c71',
+    targetBoard: 'RK3576',
+    requiredRuntime: '1.2.4',
+    memoryRequirementMb: 2304,
+    preConverted: true,
+  },
+  {
+    id: 'qwen3.5-2b',
+    name: 'Qwen3.5-2B',
+    task: 'LLM',
+    params: '2B',
+    quant: 'w4a16',
+    npuCores: 2,
+    contextLength: 4096,
+    sizeBytes: 2272496966,
+    fit: '可运行',
+    recommended: false,
+    verified: false,
+    desc: '魔搭社区 RKNNAI/RK3576-LLM-Qwen3.5-2B 预转换 RKLLM 模型（2 NPU 核、4096 上下文、RKLLM Runtime v1.2.4），仓库标注模型类型为 LLM。仓库另提供 1024/2048 上下文与 w8a8 配置。',
+    tags: ['RKLLM 预转换', '免转换', '对话', '较大参数'],
+    source: 'modelscope',
+    repo: 'RKNNAI/RK3576-LLM-Qwen3.5-2B',
+    repoFile: 'Qwen3.5-2B-w4a16-2-4096/Qwen3.5-2B.rkllm',
+    revision: 'master',
+    sha256: 'c8191c0a0354fd1cc636ad0c7215fc3ac0fbeccb62f4417f48918639f3bde850',
+    targetBoard: 'RK3576',
+    requiredRuntime: '1.2.4',
+    memoryRequirementMb: 3072,
+    preConverted: true,
+  },
+  {
+    id: 'qwen3-4b-instruct-2507',
+    name: 'Qwen3-4B-Instruct-2507',
+    task: 'LLM',
+    params: '4B',
+    quant: 'w4a16',
+    npuCores: 2,
+    contextLength: 4096,
+    sizeBytes: 3045634382,
+    fit: '较吃力',
+    recommended: false,
+    verified: false,
+    desc: '魔搭社区 RKNNAI/RK3576-LLM-Qwen3-4B-Instruct-2507 预转换 RKLLM 模型（2 NPU 核、4096 上下文、RKLLM Runtime v1.2.4）。模型文件约 3.05 GB，8 GB 内存开发板加载余量较小，建议关闭其他服务后部署。',
+    tags: ['RKLLM 预转换', '免转换', '对话', '大参数'],
+    source: 'modelscope',
+    repo: 'RKNNAI/RK3576-LLM-Qwen3-4B-Instruct-2507',
+    repoFile: 'Qwen3-4B-Instruct-2507-w4a16-2-4096/Qwen3-4B-Instruct-2507.rkllm',
+    revision: 'master',
+    sha256: '437efef80c6d4fbd546b5a59fed236b0cd55b67aa595d343057d1423e41c84a7',
+    targetBoard: 'RK3576',
+    requiredRuntime: '1.2.4',
+    memoryRequirementMb: 4096,
+    preConverted: true,
+  },
+  {
+    id: 'deepseek-r1-distill-qwen-1.5b',
+    name: 'DeepSeek-R1-Distill-Qwen-1.5B',
+    task: 'LLM',
+    params: '1.5B',
+    quant: 'w4a16',
+    npuCores: 2,
+    sizeBytes: 1384979860,
+    fit: '可运行',
+    recommended: false,
+    verified: false,
+    desc: '魔搭社区 friendlyelec/DeepSeek-R1-Distill-Qwen-1.5B-rk3576-w4a16 预转换 RKLLM 模型（w4a16，面向 RK3576 NPU）。仓库 README 未标注 Runtime 版本与上下文配置，兼容性待实测。',
+    tags: ['RKLLM 预转换', '免转换', '推理模型', '待实测'],
+    source: 'modelscope',
+    repo: 'friendlyelec/DeepSeek-R1-Distill-Qwen-1.5B-rk3576-w4a16',
+    repoFile: 'DeepSeek-R1-Distill-Qwen-1.5B-rk3576-w4a16.rkllm',
+    revision: 'master',
+    sha256: '916631f1fad7efc42e7298a0b658e39f0167d21aa44cfa15788ae3439c5ebe9a',
+    targetBoard: 'RK3576',
+    requiredRuntime: '1.2.4',
+    memoryRequirementMb: 2048,
+    preConverted: true,
+  },
 ];
 
 export const TASK_TYPES: Array<'全部' | TaskType> = ['全部', 'LLM', 'VL', '语音', '检测', '分类'];
 
-export const RECOMMENDED_IDS = ['m1', 'm3', 'm5', 'm7', 'm10'];
-
-export const SESSIONS = [
-  { id: 's1', title: 'Qwen2-VL 图片问答', model: 'Qwen2-VL-2B', type: 'vl' as const },
-  { id: 's2', title: 'Whisper 会议转写', model: 'Whisper-small', type: 'voice' as const },
-  { id: 's3', title: 'Qwen2.5 通用对话', model: 'Qwen2.5-1.5B', type: 'llm' as const },
-];
-
 export type ModelType = 'vl' | 'voice' | 'llm';
-
-export const CHAT_MODELS: { name: string; type: ModelType; label: string }[] = [
-  { name: 'Qwen2-VL-2B', type: 'vl', label: 'VL 图片理解' },
-  { name: 'Whisper-small', type: 'voice', label: '语音识别' },
-  { name: 'Qwen2.5-1.5B', type: 'llm', label: '文本对话' },
-];
 
 export const MOCK_REPLY: Record<ModelType, string> = {
   llm: '你好！我是运行在 RK3576 开发板上的 Qwen2.5-1.5B 模型，当前通过 RKNN 加速推理。你可以问我问题，或让我帮你总结、翻译、写代码。\n\n提示：本对话为 UI 演示的模拟回复，后续将接入板端真实推理服务。',

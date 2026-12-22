@@ -1,13 +1,15 @@
 import React from 'react';
 import { Icon, IconName } from './Icons';
+import { useApp } from '../store/AppContext';
 
-export type RouteKey = 'factory' | 'deploy' | 'monitor' | 'chat';
+export type RouteKey = 'factory' | 'deploy' | 'monitor' | 'chat' | 'devices';
 
 const NAV: { key: RouteKey; label: string; icon: IconName; num: string }[] = [
   { key: 'factory', label: '模型工场', icon: 'layers', num: '01' },
   { key: 'deploy', label: '一键部署', icon: 'rocket', num: '02' },
   { key: 'monitor', label: '运行监控', icon: 'activity', num: '03' },
   { key: 'chat', label: '对话调试', icon: 'chat', num: '04' },
+  { key: 'devices', label: '设备管理', icon: 'board', num: '05' },
 ];
 
 export function Sidebar({
@@ -17,6 +19,7 @@ export function Sidebar({
   route: RouteKey;
   onNavigate: (r: RouteKey) => void;
 }) {
+  const { currentDevice } = useApp();
   return (
     <aside className="sidebar glass">
       <div className="brand">
@@ -46,14 +49,14 @@ export function Sidebar({
 
       <div className="sidebar-foot">
         <div className="board-chip">
-          <span className="dot" />
+          <span className={`dot ${currentDevice ? '' : 'offline'}`} />
           <div>
-            <b>RK3576</b>
-            <span>当前开发板 · 6 TOPS</span>
+            <b>{currentDevice ? currentDevice.name : '未选择设备'}</b>
+            <span>{currentDevice ? `${currentDevice.ip}:${currentDevice.port}` : '请在设备管理中添加'}</span>
           </div>
         </div>
         <div className="board-soon">
-          即将支持 <i>RK3588</i> <i>RK3568</i> <i>RV1106</i>
+          目标板型 <i>RK3576</i>
         </div>
       </div>
     </aside>

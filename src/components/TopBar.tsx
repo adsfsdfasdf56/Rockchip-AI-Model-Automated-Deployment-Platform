@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Icon } from './Icons';
 import { RouteKey } from './Sidebar';
+import { useApp } from '../store/AppContext';
 
 const CRUMB: Record<RouteKey, string> = {
   factory: '模型工场',
   deploy: '一键部署',
   monitor: '运行监控',
   chat: '对话调试',
+  devices: '设备管理',
 };
 
 function ThemeToggle() {
@@ -38,7 +40,9 @@ function ThemeToggle() {
   );
 }
 
-export function TopBar({ route, deviceOnline }: { route: RouteKey; deviceOnline: boolean }) {
+export function TopBar({ route }: { route: RouteKey }) {
+  const { mode, devices, currentDeviceId, setCurrentDeviceId, currentDevice, wsStatus } = useApp();
+  const online = Boolean(currentDevice?.cache?.reachable);
   return (
     <header className="topbar glass">
       <div className="crumb">
@@ -50,9 +54,37 @@ export function TopBar({ route, deviceOnline }: { route: RouteKey; deviceOnline:
         <kbd>⌘K</kbd>
       </div>
       <div className="topbar-right">
+        <select
+          className="device-select"
+          value={currentDeviceId}
+          onChange={(e) => setCurrentDeviceId(e.target.value)}
+          title="切换当前设备"
+        >
+          {devices.length === 0 && <option value="">暂无设备</option>}
+          {devices.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.name} · {d.ip}
+            </option>
+          ))}
+        </select>
+        <span
+          className={`mode-badge mode-${mode}`}
+          title={mode === 'mock' ? 'Mock 演示模式' : '真实模式：所有操作经后端 SSH 执行'}
+        >
+          {mode === 'mock' ? 'Mock 模式' : '真实模式'}
+        </span>
+        {mode === 'real' && (
+          <span className={`ws-badge ws-${wsStatus}`} title="WebSocket 实时推送状态">
+            WS {wsStatus === 'online' ? '在线' : wsStatus === 'connecting' ? '连接中' : '离线'}
+          </span>
+        )}
         <div className="device-pill">
-          <span className={`status-dot ${deviceOnline ? '' : 'offline'}`} />
-          {deviceOnline ? 'RK3576 · 已连接' : 'RK3576 · 未连接'}
+          <span className={`status-dot ${online ? '' : 'offline'}`} />
+          {currentDevice
+            ? online
+              ? `${currentDevice.name} · 已探测在线`
+              : `${currentDevice.name} · 未探测/离线`
+            : '未选择设备'}
         </div>
         <ThemeToggle />
       </div>
